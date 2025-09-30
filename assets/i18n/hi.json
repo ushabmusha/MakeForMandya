@@ -1,0 +1,18 @@
+{
+  "nav": { "home": "होम", "find": "कर्मियों को खोजें", "worker": "मैं कार्यकर्ता हूँ", "employer": "नियोक्ता" },
+  "search": {
+    "title": "कर्मियों को खोजें",
+    "skill_placeholder": "कौशल/नाम (जैसे इलेक्ट्रीशियन, प्लंबर)",
+    "city_placeholder": "शहर (वैकल्पिक)",
+    "rating_placeholder": "न्यूनतम रेटिंग 0–5",
+    "use_my_location": "मेरी लोकेशन का उपयोग करें",
+    "test_mandya": "मांड्या परीक्षण"
+  },
+  "common": {
+    "search": "खोजें",
+    "reset": "रीसेट",
+    "results": "परिणाम",
+    "show_payment_history": "भुगतान इतिहास दिखाएँ",
+    "show_booking_history": "बुकिंग इतिहास दिखाएँ"
+  }
+}

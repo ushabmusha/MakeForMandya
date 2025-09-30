@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Employer Dashboard • BlueCollarHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#f6f9ff;--surface:#fff;--text:#0f172a;--muted:#475569;--primary:#0d6efd;--primary-600:#0b5ed7;--ring:rgba(13,110,253,.35);--r:16px;--shadow:0 10px 30px rgba(2,6,23,.06)}
+    *{box-sizing:border-box} html,body{height:100%} body{margin:0;font-family:Poppins,system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+    .container{max-width:1100px;margin:auto;padding:24px}
+    .header,.footer{background:#fff;border-bottom:1px solid #e5e7eb}
+    .footer{border-top:1px solid #e5e7eb;border-bottom:none}
+    .brand{font-weight:800;font-size:20px;color:#0b5ed7;text-decoration:none}
+    .nav{display:flex;gap:18px;align-items:center}.nav a{color:var(--muted);text-decoration:none;font-weight:600}.nav a:hover,.nav a.active{color:var(--primary)}
+    .grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    @media (max-width:900px){.g3{grid-template-columns:1fr 1fr}} @media (max-width:640px){.g3,.g2{grid-template-columns:1fr}}
+    .card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;box-shadow:var(--shadow);padding:18px}
+    .input{width:100%;padding:12px 14px;border:1px solid #e5e7eb;border-radius:12px;background:#fff;outline:none}
+    .input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--ring)}
+    .btn{display:inline-flex;align-items:center;padding:10px 14px;border-radius:12px;border:1px solid transparent;font-weight:600;cursor:pointer}
+    .btn-primary{background:#0d6efd;color:#fff}.btn-primary:hover{background:#0b5ed7}
+    .btn-ghost{border:1px solid #dbe0ea;background:#fff}
+    .muted{color:#64748b}
+    table{width:100%;border-collapse:separate;border-spacing:0 8px}
+    th,td{text-align:left;padding:10px;background:#fff}
+    th{color:#475569;font-weight:700}
+    tr td{border:1px solid #e5e7eb}
+    tr td:first-child{border-radius:12px 0 0 12px}
+    tr td:last-child{border-radius:0 12px 12px 0}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+    .modal{background:#fff;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 20px 50px rgba(2,6,23,.25);max-width:560px;width:100%;padding:20px}
+    .modal h3{margin:0 0 8px}
+  </style>
+</head>
+<body>
+<header class="header">
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+    <a class="brand" href="index.html">BlueCollarHub</a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="seeker-dashboard.html">Find Workers</a>
+      <a href="worker-dashboard.html">I’m a Worker</a>
+      <a class="active" href="employer-dashboard.html">Employer</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container" style="margin-top:20px">
+  <h1 style="margin:0 0 12px">Employer Dashboard</h1>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin:0 0 6px">Post a Job</h3>
+      <div class="grid g2" style="margin-top:8px">
+        <input id="jTitle" class="input" placeholder="Job Title (e.g., Plumber for apartment)" />
+        <input id="jSkill" class="input" placeholder="Skill (e.g., Plumber)" />
+        <input id="jCity" class="input" placeholder="City" />
+        <input id="jWage" class="input" placeholder="Expected wage (₹)" />
+      </div>
+      <div style="margin-top:10px" class="grid g2">
+        <input id="jPhone" class="input" placeholder="Contact phone" />
+        <input id="jNotes" class="input" placeholder="Short notes (optional)" />
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button id="postJob" class="btn btn-primary">Post Job</button>
+        <a class="btn btn-ghost" href="seeker-dashboard.html">Find Workers</a>
+      </div>
+      <div class="muted" style="margin-top:6px;font-size:13px">Tip: “Find Workers” opens the seeker page to shortlist people.</div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 6px">Shortcuts</h3>
+      <div class="row">
+        <button id="seedApplicants" class="btn btn-ghost">Add Demo Applicants</button>
+        <button id="clearJobs" class="btn btn-ghost">Clear All Jobs</button>
+      </div>
+      <div class="muted" style="margin-top:6px;font-size:13px">Use demo applicants if you need instant data for the judges.</div>
+    </div>
+  </div>
+
+  <section style="margin-top:16px">
+    <h2 style="margin:0 0 8px">Your Jobs</h2>
+    <div class="card">
+      <table id="tblJobs"><thead>
+        <tr><th>Title</th><th>Skill</th><th>City</th><th>Applicants</th><th>Status</th><th>Actions</th></tr>
+      </thead><tbody></tbody></table>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <small>© <span id="y"></span> BlueCollarHub</small>
+    <small class="muted">Worker-first, hyperlocal, inclusive.</small>
+  </div>
+</footer>
+
+<!-- Job detail modal -->
+<div id="bkdrop" class="modal-backdrop">
+  <div class="modal">
+    <h3 id="mTitle"></h3>
+    <div class="muted" id="mMeta" style="margin-bottom:10px"></div>
+    <h4 style="margin:6px 0">Applicants</h4>
+    <ul id="mApps" style="margin:0 0 8px 18px;padding:0"></ul>
+    <div class="row" style="justify-content:flex-end">
+      <button class="btn btn-ghost" onclick="closeModal()">Close</button>
+      <button class="btn btn-primary" onclick="scheduleInterview()">Mark Interview Scheduled</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('y').textContent=new Date().getFullYear();
+
+  // store/retrieve jobs
+  function getJobs(){ return JSON.parse(localStorage.getItem('jobs')||'[]'); }
+  function setJobs(arr){ localStorage.setItem('jobs', JSON.stringify(arr)); }
+
+  function postJob(){
+    const j={
+      id:'JOB'+Date.now(),
+      title:val('jTitle'), skill:val('jSkill'), city:val('jCity'),
+      wage:val('jWage'), phone:val('jPhone'), notes:val('jNotes'),
+      status:'Open', applicants:[]
+    };
+    if(!j.title||!j.skill||!j.city){ alert('Title, Skill, City are required'); return; }
+    const list=getJobs(); list.unshift(j); setJobs(list);
+    renderJobs();
+    clearInputs('jTitle','jSkill','jCity','jWage','jPhone','jNotes');
+    alert('Job posted');
+  }
+
+  function renderJobs(){
+    const tb=document.querySelector('#tblJobs tbody'); tb.innerHTML='';
+    const list=getJobs();
+    list.forEach(j=>{
+      const tr=document.createElement('tr');
+      tr.innerHTML=`
+        <td>${j.title}</td>
+        <td>${j.skill}</td>
+        <td>${j.city}</td>
+        <td>${j.applicants.length}</td>
+        <td>${j.status}</td>
+        <td class="row">
+          <button class="btn btn-ghost" onclick="openJob('${j.id}')">View</button>
+          <button class="btn btn-ghost" onclick="addApplicant('${j.id}')">Add Applicant</button>
+          <button class="btn btn-primary" onclick="markHired('${j.id}')">Hire</button>
+        </td>`;
+      tb.appendChild(tr);
+    });
+  }
+
+  function openJob(id){
+    const j=getJobs().find(x=>x.id===id); if(!j) return;
+    document.getElementById('mTitle').textContent=j.title;
+    document.getElementById('mMeta').textContent=`${j.skill} • ${j.city} • ₹${j.wage||'—'} • ${j.status}`;
+    const ul=document.getElementById('mApps'); ul.innerHTML='';
+    j.applicants.forEach(a=>{
+      const li=document.createElement('li'); li.textContent=`${a.name} (${a.phone})`;
+      ul.appendChild(li);
+    });
+    document.getElementById('bkdrop').style.display='flex';
+    localStorage.setItem('currentJob', id);
+  }
+  function closeModal(){ document.getElementById('bkdrop').style.display='none'; }
+  function scheduleInterview(){
+    const id=localStorage.getItem('currentJob');
+    const jobs=getJobs(); const j=jobs.find(x=>x.id===id); if(!j) return;
+    j.status='Interview Scheduled'; setJobs(jobs); renderJobs(); closeModal(); alert('Interview scheduled');
+  }
+  function markHired(id){
+    const jobs=getJobs(); const j=jobs.find(x=>x.id===id); if(!j) return;
+    j.status='Hired'; setJobs(jobs); renderJobs(); alert('Hired successfully');
+  }
+  function addApplicant(id){
+    const name=prompt('Applicant name?','Amit Kumar'); if(!name) return;
+    const phone=prompt('Phone?','9999999999')||'';
+    const jobs=getJobs(); const j=jobs.find(x=>x.id===id); if(!j) return;
+    j.applicants.push({name,phone}); setJobs(jobs); renderJobs();
+  }
+
+  // demo seed
+  document.getElementById('seedApplicants').onclick=()=>{
+    if(!getJobs().length){
+      setJobs([{id:'JOBDEMO1',title:'Electrician for society',skill:'Electrician',city:'Bengaluru',wage:800,phone:'90000',notes:'Wiring',status:'Open',applicants:[]}]);
+    }
+    const jobs=getJobs();
+    jobs[0].applicants.push({name:'Amit Kumar',phone:'9876543210'});
+    jobs[0].applicants.push({name:'Kavita N.',phone:'9988776655'});
+    setJobs(jobs); renderJobs(); alert('Added demo applicants');
+  };
+
+  document.getElementById('clearJobs').onclick=()=>{ if(confirm('Clear all jobs?')){ setJobs([]); renderJobs(); } };
+  document.getElementById('postJob').onclick=postJob;
+
+  function val(id){ return (document.getElementById(id).value||'').trim(); }
+  function clearInputs(...ids){ ids.forEach(i=>document.getElementById(i).value=''); }
+
+  // init
+  renderJobs();
+</script>
+</body>
+</html>

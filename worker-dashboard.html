@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Worker Dashboard • BlueCollarHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#f6f9ff;--surface:#fff;--text:#0f172a;--muted:#475569;--primary:#0d6efd;--primary-600:#0b5ed7;--ring:rgba(13,110,253,.35);--r:16px;--shadow:0 10px 30px rgba(2,6,23,.06)}
+    *{box-sizing:border-box} html,body{height:100%} body{margin:0;font-family:Poppins,system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+    .container{max-width:1100px;margin:auto;padding:24px}
+    .header,.footer{background:#fff;border-bottom:1px solid #e5e7eb}
+    .footer{border-top:1px solid #e5e7eb;border-bottom:none}
+    .brand{font-weight:800;font-size:20px;color:#0b5ed7;text-decoration:none}
+    .nav{display:flex;gap:18px;align-items:center}.nav a{color:var(--muted);text-decoration:none;font-weight:600}.nav a:hover,.nav a.active{color:var(--primary)}
+    .grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    @media (max-width:900px){.g3{grid-template-columns:1fr 1fr}} @media (max-width:640px){.g3,.g2{grid-template-columns:1fr}}
+    .card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;box-shadow:var(--shadow);padding:18px}
+    .input{width:100%;padding:12px 14px;border:1px solid #e5e7eb;border-radius:12px;background:#fff;outline:none}
+    .input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--ring)}
+    .btn{display:inline-flex;align-items:center;padding:10px 14px;border-radius:12px;border:1px solid transparent;font-weight:600;cursor:pointer}
+    .btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:var(--primary-600)}
+    .btn-ghost{border:1px solid #dbe0ea;background:#fff}
+    .muted{color:#64748b}
+    .kpi{display:flex;flex-direction:column;gap:6px}
+    .kpi .n{font-size:22px;font-weight:800}
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    table{width:100%;border-collapse:separate;border-spacing:0 8px}
+    th,td{text-align:left;padding:10px;background:#fff}
+    th{color:#475569;font-weight:700}
+    tr td{border:1px solid #e5e7eb}
+    tr td:first-child{border-radius:12px 0 0 12px}
+    tr td:last-child{border-radius:0 12px 12px 0}
+  </style>
+</head>
+<body>
+<header class="header">
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+    <a class="brand" href="index.html">BlueCollarHub</a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="seeker-dashboard.html">Find Workers</a>
+      <a class="active" href="worker-dashboard.html">I’m a Worker</a>
+      <a href="employer-dashboard.html">Employer</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container" style="margin-top:20px">
+  <h1 style="margin:0 0 12px">Worker Dashboard</h1>
+
+  <div class="grid g3">
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <div>
+          <div class="muted" style="font-size:13px">You are viewing as</div>
+          <select id="wName" class="input" style="width:auto">
+            <option>Amit Kumar</option>
+            <option>Sunita Devi</option>
+            <option>Rafiq Ansari</option>
+            <option>Kavita N.</option>
+          </select>
+        </div>
+        <div>
+          <label class="muted" style="font-size:13px">Availability</label><br/>
+          <button id="availBtn" class="btn btn-ghost">Set: Available</button>
+        </div>
+      </div>
+      <div style="margin-top:10px" class="grid g2">
+        <div class="kpi card">
+          <div class="muted">Today’s Bookings</div>
+          <div id="kpiBookings" class="n">0</div>
+        </div>
+        <div class="kpi card">
+          <div class="muted">Earnings (All time)</div>
+          <div id="kpiEarnings" class="n">₹0</div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn btn-ghost" id="seedBooking">Add Demo Booking</button>
+        <a class="btn btn-primary" href="seeker-dashboard.html">Open Seeker Page</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 6px">Profile</h3>
+      <div class="grid g2">
+        <input id="wSkill" class="input" placeholder="Skill (e.g., Plumber)" />
+        <input id="wCity" class="input" placeholder="City" />
+        <input id="wPhone" class="input" placeholder="Phone (10-digit)" />
+        <input id="wRate" class="input" placeholder="Base rate (₹)" />
+      </div>
+      <div class="row" style="margin-top:10px"><button id="saveProfile" class="btn btn-primary">Save Profile</button></div>
+      <div class="muted" style="margin-top:6px;font-size:13px">Tip: choose your name above to match seeker bookings/payments.</div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 6px">Quick Links</h3>
+      <div class="row">
+  <a class="btn btn-ghost" href="worker-bookings.html">Go to Bookings</a>
+  <a class="btn btn-ghost" href="worker-payments.html">Go to Payments</a>
+  <a class="btn btn-ghost" href="worker-profile.html">Open Public Profile</a>
+</div>
+
+      <div class="muted" style="margin-top:6px;font-size:13px">“Public Profile” is a placeholder page you can add later.</div>
+    </div>
+  </div>
+
+  <section id="bookings" style="margin-top:16px">
+    <h2 style="margin:0 0 8px">Bookings</h2>
+    <div class="card">
+      <table id="tblBookings"><thead>
+        <tr><th>Date</th><th>Time</th><th>Seeker Phone</th><th>City</th><th>Amount</th><th>Status</th></tr>
+      </thead><tbody></tbody></table>
+    </div>
+  </section>
+
+  <section id="payments" style="margin-top:16px">
+    <h2 style="margin:0 0 8px">Payments</h2>
+    <div class="card">
+      <table id="tblPayments"><thead>
+        <tr><th>Date</th><th>Seeker</th><th>Amount</th><th>Txn ID</th></tr>
+      </thead><tbody></tbody></table>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <small>© <span id="y"></span> BlueCollarHub</small>
+    <small class="muted">Worker-first, hyperlocal, inclusive.</small>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('y').textContent=new Date().getFullYear();
+
+  // load/save profile
+  function loadProfile(name){
+    const p=JSON.parse(localStorage.getItem('worker:'+name)||'{}');
+    document.getElementById('wSkill').value=p.skill||'';
+    document.getElementById('wCity').value=p.city||'';
+    document.getElementById('wPhone').value=p.phone||'';
+    document.getElementById('wRate').value=p.rate||'';
+    const avail=localStorage.getItem('worker:'+name+':avail')!=='false';
+    document.getElementById('availBtn').textContent=avail?'Set: Available':'Set: Not Available';
+  }
+  function saveProfile(name){
+    const data={
+      skill:document.getElementById('wSkill').value.trim(),
+      city:document.getElementById('wCity').value.trim(),
+      phone:document.getElementById('wPhone').value.trim(),
+      rate:document.getElementById('wRate').value.trim()
+    };
+    localStorage.setItem('worker:'+name, JSON.stringify(data));
+    alert('Profile saved');
+  }
+
+  // compute KPIs and tables
+  function refreshData(){
+    const name=document.getElementById('wName').value;
+    // bookings created from seeker page (if you used the full booking version) OR our demo seed
+    const allB=JSON.parse(localStorage.getItem('bookings')||'[]');
+    const myB=allB.filter(b=>b.worker===name);
+    // payments from mockPayments
+    const pays=JSON.parse(localStorage.getItem('mockPayments')||'[]').filter(p=>p.worker===name);
+
+    // KPI
+    const today=(new Date()).toISOString().slice(0,10);
+    const todays=myB.filter(b=>b.date===today);
+    document.getElementById('kpiBookings').textContent=todays.length.toString();
+    const total=pays.reduce((s,x)=>s+(Number(x.amount)||0),0);
+    document.getElementById('kpiEarnings').textContent='₹'+total;
+
+    // table: bookings
+    const tb=document.querySelector('#tblBookings tbody'); tb.innerHTML='';
+    myB.forEach(b=>{
+      const tr=document.createElement('tr');
+      tr.innerHTML=`<td>${b.date||'-'}</td><td>${b.time||'-'}</td><td>${b.phone||'-'}</td><td>${b.city||'-'}</td><td>₹${b.amount||0}</td><td>${b.status||'scheduled'}</td>`;
+      tb.appendChild(tr);
+    });
+
+    // table: payments
+    const tp=document.querySelector('#tblPayments tbody'); tp.innerHTML='';
+    pays.forEach(p=>{
+      const tr=document.createElement('tr');
+      tr.innerHTML=`<td>${p.date||'-'}</td><td>Seeker</td><td>₹${p.amount||0}</td><td>${p.id}</td>`;
+      tp.appendChild(tr);
+    });
+  }
+
+  // seed a demo booking quickly
+  document.getElementById('seedBooking').onclick=()=>{
+    const name=document.getElementById('wName').value;
+    const b=JSON.parse(localStorage.getItem('bookings')||'[]');
+    const now=new Date();
+    const date=now.toISOString().slice(0,10);
+    const time=now.toTimeString().slice(0,5);
+    b.unshift({
+      id:'BKG'+Date.now(), worker:name, workerId:0, amount:299, phone:'9999999999',
+      notes:'Demo service', date, time, city:'Demo City', skill:'Demo', status:'scheduled', created_at:now.toISOString()
+    });
+    localStorage.setItem('bookings', JSON.stringify(b));
+    refreshData();
+  };
+
+  // availability toggle
+  document.getElementById('availBtn').onclick=()=>{
+    const name=document.getElementById('wName').value;
+    const key='worker:'+name+':avail';
+    const val=localStorage.getItem(key)!=='false';
+    localStorage.setItem(key, (!val).toString());
+    loadProfile(name);
+  };
+
+  // change worker name
+  document.getElementById('wName').onchange=()=>{
+    const name=document.getElementById('wName').value;
+    localStorage.setItem('workerCurrent', name);
+    loadProfile(name);
+    refreshData();
+  };
+
+  document.getElementById('saveProfile').onclick=()=>{
+    saveProfile(document.getElementById('wName').value);
+  };
+
+  // init
+  (function init(){
+    const saved=localStorage.getItem('workerCurrent');
+    if(saved) document.getElementById('wName').value=saved;
+    loadProfile(document.getElementById('wName').value);
+    refreshData();
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Seeker Login/Signup</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f3f4f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 350px;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    .alt-signup button {
+      background-color: #e2e8f0;
+    }
+    .error {
+      color: red;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Login</h2>
+    <input type="email" id="email" placeholder="Email">
+    <p id="emailError" class="error"></p>
+    <input type="password" id="password" placeholder="Password">
+    <p id="passwordError" class="error"></p>
+    <button onclick="handleLogin()">Login</button>
+
+    <hr>
+    <h3>Or Sign Up With</h3>
+    <div class="alt-signup">
+      <button onclick="redirectToDashboard()">Google</button>
+      <button onclick="redirectToDashboard()">Facebook</button>
+      <button onclick="redirectToDashboard()">Email</button>
+    </div>
+  </div>
+
+  <script>
+    function handleLogin() {
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      let valid = true;
+
+      document.getElementById("emailError").textContent = "";
+      document.getElementById("passwordError").textContent = "";
+
+      if (email === "") {
+        document.getElementById("emailError").textContent = "Please enter your email.";
+        valid = false;
+      }
+
+      if (password === "") {
+        document.getElementById("passwordError").textContent = "Please enter your password.";
+        valid = false;
+      }
+
+      if (valid) {
+        window.location.href = "seeker-dashboard.html";
+      }
+    }
+
+    function redirectToDashboard() {
+      window.location.href = "seeker-dashboard.html";
+    }
+  </script>
+
+</body>
+</html>

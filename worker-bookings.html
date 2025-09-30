@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>My Bookings • BlueCollarHub</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f9ff;--surface:#fff;--text:#0f172a;--muted:#475569;--primary:#0d6efd}
+*{box-sizing:border-box} body{margin:0;font-family:Poppins,system-ui,Segoe UI,Roboto,sans-serif;background:#f6f9ff;color:#0f172a}
+.container{max-width:1100px;margin:auto;padding:24px}
+.header,.footer{background:#fff;border-bottom:1px solid #e5e7eb}.footer{border-top:1px solid #e5e7eb;border-bottom:0}
+.brand{font-weight:800;color:#0b5ed7;text-decoration:none}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 10px 30px rgba(2,6,23,.06);padding:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.kpi{display:flex;gap:6px}.kpi .n{font-size:22px;font-weight:800}
+table{width:100%;border-collapse:separate;border-spacing:0 8px}
+th,td{padding:10px;background:#fff;text-align:left} th{color:#475569}
+tr td{border:1px solid #e5e7eb} tr td:first-child{border-radius:12px 0 0 12px} tr td:last-child{border-radius:0 12px 12px 0}
+.btn{display:inline-flex;align-items:center;padding:8px 12px;border-radius:10px;border:1px solid #dbe0ea;background:#fff;font-weight:600;cursor:pointer}
+.btn-primary{background:#0d6efd;border-color:#0d6efd;color:#fff}
+</style>
+</head>
+<body>
+<header class="header">
+ <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+  <a class="brand" href="index.html">BlueCollarHub</a>
+  <a class="btn" href="worker-dashboard.html">Back to Worker Dashboard</a>
+ </div>
+</header>
+
+<main class="container" style="margin-top:20px">
+  <h1 style="margin:0 0 12px">My Bookings</h1>
+
+  <div class="card row" style="justify-content:space-between">
+    <div class="kpi"><div class="muted">Today</div><div id="kpiToday" class="n">0</div></div>
+    <div class="kpi"><div class="muted">Scheduled</div><div id="kpiScheduled" class="n">0</div></div>
+    <div class="kpi"><div class="muted">Completed</div><div id="kpiCompleted" class="n">0</div></div>
+    <div class="kpi"><div class="muted">Cancelled</div><div id="kpiCancelled" class="n">0</div></div>
+  </div>
+
+  <section style="margin-top:16px">
+    <div class="card">
+      <table id="tbl"><thead>
+        <tr><th>Date</th><th>Time</th><th>Seeker Phone</th><th>City</th><th>Amount</th><th>Status</th><th>Action</th></tr>
+      </thead><tbody></tbody></table>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+ <div class="container" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+  <small>© <span id="y"></span> BlueCollarHub</small>
+  <small class="muted">Worker-first, hyperlocal, inclusive.</small>
+ </div>
+</footer>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+const name = localStorage.getItem('workerCurrent') || 'Amit Kumar';
+
+function getBookings(){
+  const all=JSON.parse(localStorage.getItem('bookings')||'[]');
+  return all.filter(b=>b.worker===name);
+}
+function setBookings(all){
+  localStorage.setItem('bookings', JSON.stringify(all));
+}
+
+function render(){
+  const all=JSON.parse(localStorage.getItem('bookings')||'[]');
+  const mine=all.filter(b=>b.worker===name);
+  const tb=document.querySelector('#tbl tbody'); tb.innerHTML='';
+  const todayStr=new Date().toISOString().slice(0,10);
+  let cToday=0,cSch=0,cDone=0,cCan=0;
+
+  mine.forEach(b=>{
+    if(b.date===todayStr) cToday++;
+    if(b.status==='completed') cDone++;
+    else if(b.status==='cancelled') cCan++;
+    else cSch++;
+
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td>${b.date||'-'}</td>
+      <td>${b.time||'-'}</td>
+      <td><a href="tel:${b.phone||''}">${b.phone||'-'}</a></td>
+      <td>${b.city||'-'}</td>
+      <td>₹${b.amount||0}</td>
+      <td>${b.status||'scheduled'}</td>
+      <td class="row">
+        <button class="btn" onclick="setStatus('${b.id}','completed')">Complete</button>
+        <button class="btn" onclick="setStatus('${b.id}','cancelled')">Cancel</button>
+      </td>`;
+    tb.appendChild(tr);
+  });
+
+  document.getElementById('kpiToday').textContent=cToday;
+  document.getElementById('kpiScheduled').textContent=cSch;
+  document.getElementById('kpiCompleted').textContent=cDone;
+  document.getElementById('kpiCancelled').textContent=cCan;
+}
+
+function setStatus(id,status){
+  const all=JSON.parse(localStorage.getItem('bookings')||'[]');
+  const b=all.find(x=>x.id===id); if(!b) return;
+  b.status=status;
+  // optional: auto-rate when completed (demo)
+  if(status==='completed'){
+    // add a random 4-5 star rating to this worker to show growth on profile
+    const key='worker:ratings:'+name;
+    const arr=JSON.parse(localStorage.getItem(key)||'[]');
+    arr.unshift({stars: (Math.random()<0.7?5:4), at: new Date().toISOString(), from: 'Seeker'});
+    localStorage.setItem(key, JSON.stringify(arr));
+  }
+  setBookings(all);
+  render();
+}
+
+render();
+</script>
+</body>
+</html>

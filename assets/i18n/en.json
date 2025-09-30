@@ -1,0 +1,18 @@
+{
+  "nav": { "home": "Home", "find": "Find Workers", "worker": "I’m a Worker", "employer": "Employer" },
+  "search": {
+    "title": "Find Workers",
+    "skill_placeholder": "Skill or name (e.g., electrician, plumber)",
+    "city_placeholder": "City (optional)",
+    "rating_placeholder": "Min rating 0–5",
+    "use_my_location": "Use My Location",
+    "test_mandya": "Test Mandya"
+  },
+  "common": {
+    "search": "Search",
+    "reset": "Reset",
+    "results": "Results",
+    "show_payment_history": "Show Payment History",
+    "show_booking_history": "Show Booking History"
+  }
+}

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Worker Profile • BlueCollarHub</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f9ff;--surface:#fff;--text:#0f172a;--muted:#475569;--primary:#0d6efd}
+*{box-sizing:border-box} body{margin:0;font-family:Poppins,system-ui,Segoe UI,Roboto,sans-serif;background:#f6f9ff;color:#0f172a}
+.container{max-width:900px;margin:auto;padding:24px}
+.header,.footer{background:#fff;border-bottom:1px solid #e5e7eb}.footer{border-top:1px solid #e5e7eb;border-bottom:0}
+.brand{font-weight:800;color:#0b5ed7;text-decoration:none}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 10px 30px rgba(2,6,23,.06);padding:18px}
+.badge{font-size:12px;padding:6px 10px;border-radius:999px;background:#e7f1ff;color:#0b5ed7;border:1px solid #dbe7ff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;padding:8px 12px;border-radius:10px;border:1px solid #dbe0ea;background:#fff;font-weight:600;cursor:pointer}
+.btn-primary{background:#0d6efd;border-color:#0d6efd;color:#fff}
+.muted{color:#64748b}
+</style>
+</head>
+<body>
+<header class="header">
+ <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+  <a class="brand" href="index.html">BlueCollarHub</a>
+  <a class="btn" href="worker-dashboard.html">Back to Worker Dashboard</a>
+ </div>
+</header>
+
+<main class="container" style="margin-top:20px">
+  <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+    <div>
+      <h1 id="name" style="margin:0 0 6px">Worker</h1>
+      <div id="meta" class="muted"></div>
+      <div style="margin-top:8px" class="row">
+        <span id="skill" class="badge"></span>
+        <span id="city" class="badge"></span>
+        <span id="rate" class="badge"></span>
+        <span id="avail" class="badge"></span>
+      </div>
+    </div>
+    <div class="row">
+      <a id="callBtn" class="btn" href="#">Call</a>
+      <button class="btn" onclick="copyLink()">Copy Share Link</button>
+    </div>
+  </div>
+
+  <section style="margin-top:16px" class="card">
+    <h3 style="margin:0 0 6px">Rating & Reviews</h3>
+    <div class="row" style="align-items:center">
+      <div id="stars" style="font-size:22px">☆☆☆☆☆</div>
+      <div id="avg" class="muted"></div>
+    </div>
+    <div id="reviews" style="margin-top:10px"></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn btn-primary" onclick="addDemoReview(5)">+ Add 5★ Demo Review</button>
+      <button class="btn" onclick="addDemoReview(4)">+ Add 4★ Demo Review</button>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+ <div class="container" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+  <small>© <span id="y"></span> BlueCollarHub</small>
+  <small class="muted">Worker-first, hyperlocal, inclusive.</small>
+ </div>
+</footer>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+
+function param(name){ return new URLSearchParams(location.search).get(name); }
+const current = localStorage.getItem('workerCurrent') || 'Amit Kumar';
+const name = param('name') || current;
+
+// profile & availability
+function loadProfile(){
+  const p=JSON.parse(localStorage.getItem('worker:'+name)||'{}');
+  const avail = localStorage.getItem('worker:'+name+':avail')!=='false';
+  document.getElementById('name').textContent = name;
+  document.getElementById('meta').textContent = (p.phone?`📞 ${p.phone}`:'') + (p.rate?` • ₹${p.rate}`:'');
+  document.getElementById('skill').textContent = p.skill||'Skill —';
+  document.getElementById('city').textContent = p.city||'City —';
+  document.getElementById('rate').textContent = p.rate?('₹'+p.rate):'Rate —';
+  document.getElementById('avail').textContent = avail? 'Available' : 'Not Available';
+  document.getElementById('callBtn').href = p.phone ? ('tel:'+p.phone) : '#';
+}
+
+// ratings
+function stars(n){
+  const f=Math.floor(n||0), h=(n-f)>=0.5?1:0, e=5-f-h;
+  return '★'.repeat(f)+(h?'½':'')+'☆'.repeat(e);
+}
+function loadRatings(){
+  const key='worker:ratings:'+name;
+  const arr=JSON.parse(localStorage.getItem(key)||'[]');
+  const avg = arr.length? (arr.reduce((s,x)=>s+(x.stars||0),0)/arr.length) : 0;
+  document.getElementById('stars').textContent = stars(avg);
+  document.getElementById('avg').textContent = arr.length? `${avg.toFixed(1)} (${arr.length} reviews)` : 'No reviews yet';
+  const box=document.getElementById('reviews'); box.innerHTML='';
+  arr.slice(0,6).forEach(r=>{
+    const d=document.createElement('div');
+    d.className='row';
+    d.innerHTML = `<span>${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</span><span class="muted"> • ${new Date(r.at).toLocaleDateString()}</span>`;
+    box.appendChild(d);
+  });
+}
+function addDemoReview(starsVal){
+  const key='worker:ratings:'+name;
+  const arr=JSON.parse(localStorage.getItem(key)||'[]');
+  arr.unshift({stars:starsVal, at:new Date().toISOString(), from:'Seeker'});
+  localStorage.setItem(key, JSON.stringify(arr));
+  loadRatings();
+}
+
+// share
+function copyLink(){
+  const url = `${location.origin}${location.pathname.replace(/[^/]+$/,'')}worker-profile.html?name=${encodeURIComponent(name)}`;
+  navigator.clipboard.writeText(url).then(()=>alert('Profile link copied:\n'+url));
+}
+
+// init
+loadProfile();
+loadRatings();
+</script>
+</body>
+</html>

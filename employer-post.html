@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Post a Job • BlueCollarHub</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f9ff;--primary:#0d6efd;--primary-600:#0b5ed7}
+*{box-sizing:border-box} body{margin:0;font-family:Poppins,system-ui,Segoe UI,Roboto,sans-serif;background:#f6f9ff}
+.container{max-width:900px;margin:auto;padding:24px}
+.header,.footer{background:#fff;border-bottom:1px solid #e5e7eb}.footer{border-top:1px solid #e5e7eb;border-bottom:0}
+.brand{font-weight:800;color:#0b5ed7;text-decoration:none}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 10px 30px rgba(2,6,23,.06);padding:18px}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))} @media(max-width:640px){.g2{grid-template-columns:1fr}}
+.input{width:100%;padding:12px 14px;border:1px solid #e5e7eb;border-radius:12px}
+.input:focus{border-color:#0d6efd;box-shadow:0 0 0 3px rgba(13,110,253,.35)}
+.btn{display:inline-flex;align-items:center;padding:10px 14px;border-radius:12px;border:1px solid #dbe0ea;background:#fff;font-weight:600;cursor:pointer}
+.btn-primary{background:#0d6efd;border-color:#0d6efd;color:#fff}.btn-primary:hover{background:#0b5ed7}
+.muted{color:#64748b}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+    <a class="brand" href="index.html">BlueCollarHub</a>
+    <a class="btn" href="employer-dashboard.html">Back to Dashboard</a>
+  </div>
+</header>
+
+<main class="container" style="margin-top:20px">
+  <h1 style="margin:0 0 12px">Post a Job</h1>
+
+  <div class="card">
+    <div class="grid g2">
+      <input id="title" class="input" placeholder="Job Title (e.g., Plumber for apartment)"/>
+      <input id="skill" class="input" placeholder="Skill (e.g., Plumber)"/>
+      <input id="city" class="input" placeholder="City"/>
+      <input id="wage" class="input" placeholder="Expected wage (₹)"/>
+      <input id="phone" class="input" placeholder="Contact Phone"/>
+      <input id="notes" class="input" placeholder="Notes (optional)"/>
+    </div>
+    <div style="margin-top:14px; display:flex; gap:10px">
+      <button class="btn btn-primary" onclick="submitJob()">Create Job</button>
+      <a class="btn" href="employer-dashboard.html">Cancel</a>
+    </div>
+    <p class="muted" style="margin-top:8px">After posting, you’ll be redirected to the dashboard.</p>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <small>© <span id="y"></span> BlueCollarHub</small>
+    <small class="muted">Worker-first, hyperlocal, inclusive.</small>
+  </div>
+</footer>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+const API='http://localhost:4000';
+function v(id){return (document.getElementById(id).value||'').trim();}
+
+async function submitJob(){
+  const body = { title:v('title'), skill:v('skill'), city:v('city'), wage:v('wage'), phone:v('phone'), notes:v('notes') };
+  if(!body.title || !body.skill || !body.city){ alert('Title, Skill, City are required'); return; }
+  try{
+    const r = await fetch(`${API}/api/jobs`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
+    const d = await r.json();
+    if(!d.ok) throw new Error(d.error||'Failed');
+    alert('Job created');
+    window.location.href = 'employer-dashboard.html';
+  }catch(e){ alert('Error: '+e.message); }
+}
+</script>
+</body>
+</html>

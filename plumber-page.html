@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Plumbers Near You • BlueCollarHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#f6f9ff;--surface:#fff;--text:#0f172a;--muted:#475569;--primary:#0d6efd;--primary-600:#0b5ed7;--ring:rgba(13,110,253,.35);--r:16px;--shadow:0 10px 30px rgba(2,6,23,.06)}
+    *{box-sizing:border-box}html,body{height:100%}
+    body{margin:0;font-family:Poppins,system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+    .container{max-width:1100px;margin:auto;padding:24px}
+    .header,.footer{background:#fff;border-bottom:1px solid #e5e7eb}
+    .footer{border-top:1px solid #e5e7eb;border-bottom:none}
+    .brand{font-weight:800;font-size:20px;color:#0b5ed7;text-decoration:none}
+    .nav{display:flex;gap:18px;align-items:center}.nav a{color:var(--muted);text-decoration:none;font-weight:600}.nav a:hover,.nav a.active{color:var(--primary)}
+    .card{background:#fff;border:1px solid #e5e7eb;border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
+    .grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    @media (max-width:920px){.g3{grid-template-columns:1fr 1fr}}
+    @media (max-width:680px){.g2,.g3{grid-template-columns:1fr}}
+    .input{width:100%;padding:12px 14px;border:1px solid #e5e7eb;border-radius:12px;background:#fff;outline:none}
+    .input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--ring)}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid transparent;font-weight:600;cursor:pointer}
+    .btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:var(--primary-600)}
+    .btn-ghost{border:1px solid #dbe0ea;background:#fff}
+    .badge{font-size:12px;padding:6px 10px;border-radius:999px;background:#e7f1ff;color:#0b5ed7;border:1px solid #dbe7ff}
+    .muted{color:#64748b}
+    .overlay{position:fixed;inset:0;background:rgba(2,6,23,.4);display:none;align-items:center;justify-content:center;padding:20px}
+    .modal{max-width:480px;width:100%;background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:18px}
+    .overlay.show{display:flex}
+    .sos{position:fixed;right:18px;bottom:18px;background:#ef4444;color:#fff;border:none;border-radius:999px;box-shadow:0 10px 30px rgba(2,6,23,.15);padding:12px 16px;font-weight:800;cursor:pointer}
+  </style>
+  <!-- Razorpay script only needed if you enable Razorpay mode -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+<header class="header">
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+    <a class="brand" href="index.html">BlueCollarHub</a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a class="active" href="plumber-page.html">Plumbers</a>
+      <a href="seeker-dashboard.html">All Workers</a>
+      <a href="worker-dashboard.html">I’m a Worker</a>
+      <a href="employer-dashboard.html">Employer</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container" style="margin-top:20px">
+  <h1 style="margin:0 0 10px">Plumbers near you</h1>
+  <div class="card">
+    <div class="grid g3">
+      <input id="city" class="input" placeholder="City (e.g., Bengaluru)" />
+      <input id="min" class="input" type="number" min="0" max="5" placeholder="Minimum rating 0–5" />
+      <select id="radius" class="input">
+        <option value="5">Within 5 km</option>
+        <option value="10" selected>Within 10 km</option>
+        <option value="20">Within 20 km</option>
+        <option value="50">Within 50 km</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+      <button id="nearMeBtn" class="btn btn-ghost">📍 Use my location</button>
+      <button id="searchBtn" class="btn btn-primary">Search</button>
+      <button id="resetBtn" class="btn btn-ghost">Reset</button>
+    </div>
+    <p id="locStatus" class="muted" style="margin:8px 0 0;display:none"></p>
+  </div>
+
+  <section style="margin-top:16px">
+    <h2 style="margin:0 0 10px">Plumbers</h2>
+    <div id="results" class="grid g2"></div>
+    <p id="empty" class="muted" style="display:none;margin-top:8px">No plumbers found.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <small>© <span id="y"></span> BlueCollarHub</small>
+    <small class="muted">Trusted, hyperlocal plumbing services.</small>
+  </div>
+</footer>
+
+<!-- Booking modal -->
+<div id="overlay" class="overlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="bkTitle">
+    <h3 id="bkTitle" style="margin:0 0 6px">Book Plumber</h3>
+    <p id="bkWorker" class="muted" style="margin:0 0 12px"></p>
+    <div class="grid">
+      <input id="bkName" class="input" placeholder="Your name" />
+      <input id="bkPhone" class="input" placeholder="Phone number" />
+      <input id="bkTime" class="input" placeholder="Preferred time (e.g., Today 5pm)" />
+      <input id="bkAddress" class="input" placeholder="Address" />
+      <input id="bkAmount" class="input" type="number" min="1" step="1" placeholder="Amount (₹)" />
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap">
+      <button id="bkCancel" class="btn btn-ghost">Cancel</button>
+      <button id="bkConfirm" class="btn btn-primary">Confirm & Save</button>
+      <button id="bkPay" class="btn btn-primary">Pay Now</button>
+    </div>
+  </div>
+</div>
+
+<button class="sos" title="Emergency call" onclick="window.location.href='tel:112'">SOS</button>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+
+  /* =======================
+     CONFIG — update these
+     ======================= */
+  // UPI fallback (no backend): put your VPA here to receive money
+  const MERCHANT_UPI_VPA = 'yourvpa@okhdfcbank'; // <- change to your VPA
+  const MERCHANT_NAME = 'BlueCollarHub';
+  // Razorpay mode (optional): set true only after you set up the tiny server below
+  const USE_RAZORPAY = false;
+  const RAZORPAY_KEY_ID = 'rzp_test_xxxxxxxxxxxxx';  // set your test key id
+  const RAZORPAY_SERVER = 'http://localhost:5001';   // server that creates orders
+
+  // Demo plumbers WITH coordinates
+  const DEMO_PLUMBERS = [
+    {id:201,name:"Amit Kumar",city:"Bengaluru",skill:"Plumber",rating:4.7,jobs:120,badges:["Verified","5+ yrs"], phone:"9876543210", lat:12.9716,lng:77.5946},
+    {id:202,name:"Meena R.",city:"Mumbai",skill:"Plumber",rating:4.5,jobs:75,badges:["Top Rated"], phone:"9876500012", lat:19.0760,lng:72.8777},
+    {id:203,name:"Sanjay P.",city:"Delhi",skill:"Plumber",rating:4.6,jobs:98,badges:["Verified"], phone:"9876512345", lat:28.6139,lng:77.2090},
+    {id:204,name:"Karthik N.",city:"Bengaluru",skill:"Plumber",rating:4.2,jobs:56,badges:["New"], phone:"9876599999", lat:12.9352,lng:77.6245},
+  ];
+
+  const els = {
+    city: document.getElementById('city'),
+    min: document.getElementById('min'),
+    radius: document.getElementById('radius'),
+    near: document.getElementById('nearMeBtn'),
+    locStatus: document.getElementById('locStatus'),
+    results: document.getElementById('results'),
+    empty: document.getElementById('empty'),
+    overlay: document.getElementById('overlay'),
+    bkWorker: document.getElementById('bkWorker'),
+    bkName: document.getElementById('bkName'),
+    bkPhone: document.getElementById('bkPhone'),
+    bkTime: document.getElementById('bkTime'),
+    bkAddress: document.getElementById('bkAddress'),
+    bkAmount: document.getElementById('bkAmount'),
+  };
+
+  function distKm(a,b){const R=6371, toRad=d=>d*Math.PI/180; const dLat=toRad(b.lat-a.lat), dLon=toRad(b.lng-a.lng); const la1=toRad(a.lat), la2=toRad(b.lat); const h=Math.sin(dLat/2)**2+Math.cos(la1)*Math.cos(la2)*Math.sin(dLon/2)**2; return 2*R*Math.asin(Math.sqrt(h));}
+  let myLoc = null;
+
+  async function getMyLocation(){
+    if(!('geolocation' in navigator)){ els.locStatus.style.display='block'; els.locStatus.textContent='Geolocation not supported.'; return; }
+    els.locStatus.style.display='block'; els.locStatus.textContent='Getting your location…';
+    return new Promise((resolve)=>{
+      navigator.geolocation.getCurrentPosition(
+        pos=>{ myLoc={lat:pos.coords.latitude,lng:pos.coords.longitude};
+               els.locStatus.textContent=`Location set (lat ${myLoc.lat.toFixed(3)}, lng ${myLoc.lng.toFixed(3)})`; resolve(myLoc); },
+        err=>{ els.locStatus.textContent='Location denied. You can still search by city.'; resolve(null); },
+        {enableHighAccuracy:true, timeout:8000}
+      );
+    });
+  }
+
+  function render(list){
+    els.results.innerHTML=''; els.empty.style.display = list.length?'none':'block';
+    list.forEach(w=>{
+      const dist = myLoc && w.lat && w.lng ? distKm(myLoc,{lat:w.lat,lng:w.lng}) : null;
+      const el = document.createElement('div'); el.className='card';
+      el.innerHTML = `
+        <div style="display:flex;justify-content:space-between;gap:12px;align-items:center">
+          <div>
+            <div style="font-weight:700">${w.name}</div>
+            <div class="muted" style="font-size:14px">${w.city} • ★ ${w.rating} • ${w.jobs} jobs ${dist!=null?` • ${dist.toFixed(1)} km`:''}</div>
+            <div style="margin-top:6px">${(w.badges||[]).map(b=>`<span class="badge">${b}</span>`).join(' ')}</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <a class="btn btn-ghost" href="tel:${w.phone}">Call</a>
+            <button class="btn btn-primary" data-id="${w.id}">Book</button>
+          </div>
+        </div>`;
+      els.results.appendChild(el);
+    });
+  }
+
+  function search(){
+    const city = (els.city.value||'').toLowerCase().trim();
+    const min = Number(els.min.value||0);
+    const radius = Number(els.radius.value||10);
+    let out = DEMO_PLUMBERS.filter(w => (!city || (w.city||'').toLowerCase().includes(city)) && (w.rating||0)>=min);
+    if(myLoc){
+      out = out.map(w=>({...w, _d: distKm(myLoc,{lat:w.lat,lng:w.lng})})).filter(w=>w._d<=radius).sort((a,b)=>a._d-b._d

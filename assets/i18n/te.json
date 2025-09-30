@@ -1,0 +1,18 @@
+{
+  "nav": { "home": "హోమ్", "find": "కార్మికులను వెతకండి", "worker": "నేను కార్మికుడు", "employer": "నియామకుడు" },
+  "search": {
+    "title": "కార్మికులను వెతకండి",
+    "skill_placeholder": "నైపుణ్యం/పేరు (ఉదా., ఎలక్ట్రీషియన్, ప్లంబర్)",
+    "city_placeholder": "నగరం (ఐచ్చికం)",
+    "rating_placeholder": "కనిష్ట రేటింగ్ 0–5",
+    "use_my_location": "నా స్థానం ఉపయోగించండి",
+    "test_mandya": "మండ్యా పరీక్ష"
+  },
+  "common": {
+    "search": "వెతకండి",
+    "reset": "రీసెట్",
+    "results": "ఫలితాలు",
+    "show_payment_history": "చెల్లింపు చరిత్ర చూపు",
+    "show_booking_history": "బుకింగ్ చరిత్ర చూపు"
+  }
+}

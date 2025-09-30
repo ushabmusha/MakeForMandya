@@ -1,0 +1,74 @@
+ <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BlueCollarHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f9ff; --surface:#fff; --text:#0f172a; --muted:#475569;
+      --primary:#0d6efd; --primary-600:#0b5ed7; --ring:rgba(13,110,253,.35);
+      --radius:16px; --shadow:0 10px 30px rgba(2,6,23,.06);
+    }
+    *{box-sizing:border-box} html,body{height:100%}
+    body{margin:0;font-family:Poppins,system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+    .container{max-width:1100px;margin:auto;padding:24px}
+    .header,.footer{background:#fff;border-bottom:1px solid #e5e7eb}
+    .footer{border-top:1px solid #e5e7eb;border-bottom:none}
+    .brand{font-weight:800;font-size:20px;color:#0b5ed7;text-decoration:none}
+    .nav{display:flex;gap:18px;align-items:center}
+    .nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    .nav a:hover,.nav a.active{color:var(--primary)}
+    .hero{background:linear-gradient(135deg,#0077b6,#00b4d8);color:#fff;border-radius:22px;padding:36px;box-shadow:var(--shadow)}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:14px;border:1px solid transparent;font-weight:600;cursor:pointer}
+    .btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:var(--primary-600)}
+    .btn-outline{background:#fff;border-color:#dbe0ea;color:var(--primary)}
+    .grid{display:grid;gap:16px}.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    @media (max-width:900px){.grid-3{grid-template-columns:1fr 1fr}}
+    @media (max-width:640px){.grid-3{grid-template-columns:1fr}}
+    .card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;box-shadow:var(--shadow);padding:18px}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <a class="brand" href="index.html">BlueCollarHub</a>
+      <nav class="nav">
+        <a class="active" href="index.html">Home</a>
+        <a href="seeker-dashboard.html">Find Workers</a>
+        <a href="worker-dashboard.html">I’m a Worker</a>
+        <a href="employer-dashboard.html">Employer</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="margin-top:20px">
+    <section class="hero">
+      <h1 style="margin:0 0 6px;font-size:36px">A worker-first platform for India’s blue-collar economy</h1>
+      <p style="opacity:.95;max-width:720px;margin:0">
+        Find trusted electricians, plumbers, carpenters, drivers and more. Verified profiles, ratings & quick booking.
+      </p>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+        <a href="seeker-dashboard.html" class="btn btn-primary">Find Workers</a>
+        <a href="worker-dashboard.html" class="btn btn-outline">I’m a Worker</a>
+        <a href="employer-dashboard.html" class="btn btn-outline">Employer</a>
+      </div>
+    </section>
+
+    <section style="margin-top:22px" class="grid grid-3">
+      <div class="card"><strong>Low fees</strong><p style="color:#64748b;margin:.4rem 0 0">No heavy commissions or onboarding costs.</p></div>
+      <div class="card"><strong>Trust</strong><p style="color:#64748b;margin:.4rem 0 0">Verified profiles, ratings & reviews.</p></div>
+      <div class="card"><strong>Hyperlocal</strong><p style="color:#64748b;margin:.4rem 0 0">Search by skill, city & availability.</p></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <small>© <span id="y"></span> BlueCollarHub</small>
+      <small style="color:#64748b">Building a fair, transparent gig economy.</small>
+    </div>
+  </footer>
+  <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>

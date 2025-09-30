@@ -1,0 +1,18 @@
+{
+  "nav": { "home": "ಮುಖಪುಟ", "find": "ಕಾರ್ಮಿಕರನ್ನು ಹುಡುಕಿ", "worker": "ನಾನು ಕಾರ್ಮಿಕ", "employer": "ನಿಯೋಜಕ" },
+  "search": {
+    "title": "ಕಾರ್ಮಿಕರನ್ನು ಹುಡುಕಿ",
+    "skill_placeholder": "ಕೌಶಲ್ಯ/ಹೆಸರು (ಉದಾ., ಎಲೆಕ್ಟ್ರಿಷಿಯನ್, ಪ್ಲಂಬರ್)",
+    "city_placeholder": "ನಗರ (ಐಚ್ಛಿಕ)",
+    "rating_placeholder": "ಕನಿಷ್ಠ ರೇಟಿಂಗ್ 0–5",
+    "use_my_location": "ನನ್ನ ಸ್ಥಳ ಬಳಸಿ",
+    "test_mandya": "ಮಂಡ್ಯ ಪರೀಕ್ಷೆ"
+  },
+  "common": {
+    "search": "ಹುಡುಕಿ",
+    "reset": "ಮರುಹೊಂದಿಸಿ",
+    "results": "ಫಲಿತಾಂಶಗಳು",
+    "show_payment_history": "ಪಾವತಿ ಇತಿಹಾಸ ತೋರಿಸಿ",
+    "show_booking_history": "ಬುಕಿಂಗ್ ಇತಿಹಾಸ ತೋರಿಸಿ"
+  }
+}
